@@ -1,0 +1,14 @@
+[server]
+# This enables automatic rerun on save, just like nodemon
+runOnSave = true
+
+[browser]
+# This hides the "Rerun" button in the top right and just does it automatically
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#8b5cf6"
+backgroundColor = "#050508"
+secondaryBackgroundColor = "#11111b"
+textColor = "#f8fafc"
+font = "sans serif"

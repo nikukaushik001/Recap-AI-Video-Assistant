@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+downloads/
+
+# Streamlit
+# Note: We keep .streamlit/config.toml to preserve the UI theme
+
+# Project Specific
+recap_cache.db
+vector_db/
+temp_audio/
+outputs/
+*.mp3
+*.wav
+*.m4a
+*.mp4
+
+# OS
+.DS_Store
+Thumbs.db
