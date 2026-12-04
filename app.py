@@ -355,6 +355,7 @@ with st.sidebar:
 
     st.markdown('<span class="badge badge-purple">Input</span>', unsafe_allow_html=True)
     source = st.text_input("YouTube URL or File Path", placeholder="https://youtube.com/watch?v=... or /path/to/file.mp4")
+    uploaded_file = st.file_uploader("Or upload a video/audio file", type=["mp4", "mp3", "wav", "m4a", "webm", "ogg"])
 
     language = st.selectbox("Language", ["english", "hinglish"], index=0)
 
@@ -404,8 +405,15 @@ st.markdown("---")
 
 # ── Run Pipeline ────────────────────────────────────────────────────────────────
 if run_btn:
+    if uploaded_file is not None:
+        os.makedirs("downloads", exist_ok=True)
+        saved_path = os.path.join("downloads", uploaded_file.name)
+        with open(saved_path, "wb") as f:
+            f.write(uploaded_file.getbuffer())
+        source = saved_path
+
     if not source.strip():
-        st.error("Please enter a YouTube URL or file path.")
+        st.error("Please enter a YouTube URL or upload a file.")
     else:
         st.session_state.pipeline_done = False
         st.session_state.result = None
