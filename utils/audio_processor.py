@@ -65,6 +65,21 @@ def download_youtube_audio(url: str) -> str:
     return wav_path
 
 
+def fetch_youtube_transcript(url: str) -> str:
+    """Fallback: fetch captions directly via youtube-transcript-api when audio download is blocked."""
+    import re
+    from youtube_transcript_api import YouTubeTranscriptApi
+
+    match = re.search(r"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})", url)
+    if not match:
+        raise ValueError("Could not extract YouTube video ID from URL.")
+    video_id = match.group(1)
+
+    ytt_api = YouTubeTranscriptApi()
+    transcript_list = ytt_api.fetch(video_id)
+    return " ".join(snippet.text for snippet in transcript_list)
+
+
 
 def convert_to_wav(input_path: str) -> str:
     """Convert any audio/video file to WAV format using pydub."""

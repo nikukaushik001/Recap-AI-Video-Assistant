@@ -444,12 +444,21 @@ if run_btn:
                 st.info("⚙️ Pipeline running — see sidebar for live status…")
 
             update_step("audio", "active")
-            chunks = process_input(source)
-            update_step("audio", "done")
+            try:
+                chunks = process_input(source)
+                update_step("audio", "done")
 
-            update_step("transcript", "active")
-            transcript = transcribe_all(chunks, language)
-            update_step("transcript", "done")
+                update_step("transcript", "active")
+                transcript = transcribe_all(chunks, language)
+                update_step("transcript", "done")
+            except Exception as audio_err:
+                if "youtube.com" in source or "youtu.be" in source:
+                    from utils.audio_processor import fetch_youtube_transcript
+                    transcript = fetch_youtube_transcript(source)
+                    update_step("audio", "done")
+                    update_step("transcript", "done")
+                else:
+                    raise audio_err
 
             update_step("title", "active")
             title = generate_title(transcript)
